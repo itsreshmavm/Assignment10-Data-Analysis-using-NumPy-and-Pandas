@@ -1,0 +1,326 @@
+Assignment 10 : Data Analysis using NumPy and Pandas
+
+Numpy Array Operations:
+
+NumPy is used to analyze the daily average temperatures recorded over two weeks. It helps create arrays, perform mathematical operations, and calculate useful statistics such as average, maximum, and minimum temperatures.
+
+1. Create a 1D NumPy Array: 
+● Create a 1D NumPy array named temperatures_w1 for Week 1 with the following values: [22.5, 25.3, 20.8, 23.4, 26.1, 24.8, 21.9]
+    In this step, we use the NumPy library to create a one-dimensional (1D) array named temperatures_w1 to store the daily average temperatures recorded during Week 1. First, we import the NumPy library using import numpy as np, where np is the alias used to access NumPy functions easily. Then, we use the np.array() function to convert the given list of seven temperature values [22.5, 25.3, 20.8, 23.4, 26.1, 24.8, 21.9] into a NumPy array and assign it to the variable temperatures_w1. Finally, the print() function is used to display the array. Thus, a 1D NumPy array containing the average daily temperatures for the first week is successfully created.
+
+  import numpy as np  -> ( import numpy as np – Imports the NumPy library with the alias np.)
+  temperatures_w1 = np.array([22.5, 25.3, 20.8, 23.4, 26.1, 24.8, 21.9]) -> (np.array() – Creates a NumPy array from the given list of temperatures) 
+  print("Week 1 Temperatures:",temperatures_w1)  -> (temperatures_w1 – Stores the seven daily average temperatures  for Week 1.)
+
+  The output will be, Week 1 Temperatures: [22.5 25.3 20.8 23.4 26.1 24.8 21.9]
+
+
+2. Inspection and Properties: 
+● Inspect the shape, data type, and the number of elements in the array.Inspect the shape of the temperatures_w1 array.
+    In this step, we use NumPy attributes to inspect the temperatures_w1 array. The shape attribute returns (7,), indicating that the array contains seven elements in one dimension. The dtype attribute shows the data type of the elements as float64 because the temperature values contain decimal points. The size attribute returns 7, representing the total number of elements in the array. Thus, these attributes help us understand the structure and properties of the array.
+The output is, 
+  Shape: (7,)
+  Data Type: float64
+  Number of Elements: 7
+
+
+3. Array Operations:
+● Convert the temperatures_w1 from Celsius to Fahrenheit using the formula: Fahrenheit = (Celsius * 9/5) + 32
+● Find the maximum, minimum, and mean temperatures for the week.
+  In this step, we perform basic mathematical operations using NumPy. First, we convert the temperatures from Celsius to Fahrenheit using the given formula. Then, we use np.max() to find the highest temperature, np.min() to find the lowest temperature, and np.mean() to calculate the average temperature for the week. These operations help us understand the weekly temperature variations easily.The output is,
+  Temperatures in Fahrenheit: [72.5  77.54 69.44 74.12 78.98 76.64 71.42]
+  Maximum Temperature: 26.1
+  Minimum Temperature: 20.8
+  Mean Temperature: 23.542857142857144
+
+
+4. Array Slicing and Indexing:
+● Extract the temperatures for the first three days of the week.
+● Extract the temperatures for the weekend (last two days).
+● Extract the temperatures for the middle three days of the week.
+  In this step, we use NumPy array slicing to extract specific temperature values. The [:3] operation extracts the first three days, while [-2:] extracts the last two days representing the weekend. The [2:5] operation extracts the middle three days of the week. Array slicing allows us to access selected elements from an array easily without modifying the original data.The output is, 
+  First three days: [22.5 25.3 20.8]
+  Weekend temperatures: [24.8 21.9]
+  Middle three days: [20.8 23.4 26.1]
+
+
+5. Create a 2D Array:
+Create a 2D NumPy array named temperatures where each row represents temperatures for a different week:
+★ Row 1: [22.5, 25.3, 20.8, 23.4, 26.1, 24.8, 21.9] (Week 1)
+★ Row 2: [19.2, 22.5, 21.3, 24.0, 23.5, 22.8, 20.1] (Week 2)
+  In this step, we use the np.array() function to create a two-dimensional NumPy array named temperatures. The array contains two rows, where the first row represents the daily temperatures of Week 1 and the second row represents the daily temperatures of Week 2. Each row contains seven temperature values for seven days. Thus, the 2D array stores temperature data for two complete weeks in an organized format.The output is,
+ Two-week temperatures: [[22.5 25.3 20.8 23.4 26.1 24.8 21.9]
+ [19.2 22.5 21.3 24.  23.5 22.8 20.1]]
+
+
+6. Inspect and Slice the 2D Array:
+● Inspect and print the shape, data type, and total number of elements in the temperatures array.
+● Extract the temperatures for each week and the weekends (last two days) for both weeks.
+  In this step, we use NumPy attributes to inspect the temperatures array. The shape attribute returns (2, 7), indicating two weeks with seven days each. The dtype attribute displays the data type as float64, and size returns 14, representing the total number of elements. We use temperatures[0] and temperatures[1] to extract the temperatures for Week 1 and Week 2, respectively. Finally, temperatures[:, -2:] extracts the last two days (weekend temperatures) from both weeks using array slicing.The output is,
+
+
+Pandas Series:
+1. Creating Pandas Series:
+● Create a Pandas Series named marks with the following data:
+➢ Marks: 95, 92, 89, 85, 80
+➢ Custom Indices: 'Rank1', 'Rank2', 'Rank3', 'Rank4', 'Rank5'
+  In this step, we use the Pandas library to create a Series named marks. First, we import the Pandas library using import pandas as pd, where pd is an alias used to access Pandas functions easily. Then, we use the pd.Series() function to create a one-dimensional labeled data structure. Inside the function, we provide the marks [95, 92, 89, 85, 80] as the data and assign custom indices ['Rank1', 'Rank2', 'Rank3', 'Rank4', 'Rank5'] to each value. Each index represents a student's rank and is associated with its corresponding mark. Finally, the print() function displays the Series with the custom index labels and their respective marks. The output also shows dtype: int64, which indicates that the values are stored as 64-bit integers. Thus, a Pandas Series named marks is successfully created with five values and their corresponding custom indices.The output is,
+  The marks are:
+  Rank1    95
+  Rank2    92
+  Rank3    89
+  Rank4    85
+  Rank5    80
+  dtype: int64
+
+
+2. Indexing and Slicing:
+● Use the integer index position to access the mark of the 1st rank student.
+● Use the loc accessor to retrieve the marks of the top 3 ranks by specifying their index labels.
+● Use the iloc accessor to retrieve the mark of the 3rd rank student.
+● Apply a boolean mask to filter the Series and retrieve the ranks where the marks are greater than 90.
+  In this step, we use different indexing and slicing techniques in Pandas to access and filter values from the marks Series. First, marks[0] is used to access the mark of the first rank student based on its integer position, which returns 95. Next, the loc accessor is used to retrieve the marks of the top three ranks by specifying their index labels (Rank1, Rank2, and Rank3). It returns 95, 92, and 89. Then, the iloc accessor is used to retrieve the mark of the third rank student using its integer position [2], which returns 89 because indexing starts from zero. Finally, a boolean condition marks > 90 is applied to filter the Series and retrieve only the ranks whose marks are greater than 90. The result contains Rank1 with 95 marks and Rank2 with 92 marks. Thus, Pandas indexing, slicing, and boolean masking help us access and filter data efficiently.The output is,
+
+1st Rank Mark: 95
+
+Top 3 Ranks:
+Rank1    95
+Rank2    92
+Rank3    89
+dtype: int64
+
+3rd Rank Mark: 89
+
+Ranks with marks greater than 90:
+ Rank1    95
+Rank2    92
+dtype: int64
+
+
+3. Manipulating Series:
+● Modify the mark of the student with the 1st rank to 100.
+● Remove the entry corresponding to the last rank from the Series.
+● Compute the CGPA by dividing each mark in the Series by 10.
+  In this step, we use Pandas Series operations to modify, remove, and calculate values. First, we use marks.loc['Rank1'] = 100 to update the mark of the first-rank student from 95 to 100 using its index label. Next, we use the drop() function to remove the entry corresponding to Rank5 from the Series. The updated Series is stored back in the variable marks. Finally, we calculate the CGPA by dividing each remaining mark by 10 using marks / 10. Pandas automatically performs this arithmetic operation on every element in the Series. The calculated CGPA values are stored in a new Series named cgpa. Thus, Pandas makes it easy to modify, delete, and perform mathematical operations on Series data.The output is,
+  Updated Marks: Rank1    100
+Rank2     92
+Rank3     89
+Rank4     85
+Rank5     80
+dtype: int64
+
+After Removing Last Rank: Rank1    100
+Rank2     92
+Rank3     89
+Rank4     85
+dtype: int64
+
+CGPA: Rank1    10.0
+Rank2     9.2
+Rank3     8.9
+Rank4     8.5
+dtype: float64
+
+
+Pandas DataFrame:
+1. Creating Pandas DataFrame:
+● Create a Pandas DataFrame named transactions with the following data:
+➢ TransactionID: 101, 102, 103, 104, 105, 106, 107, 108, 109, 110
+➢ ProductCategory: 'Electronics', 'Clothing', 'Electronics', 'Furniture','Clothing', 'Electronics', 'Furniture', 'Clothing', 'Furniture', 'Electronics'
+➢ Region: 'North', 'South', 'North', 'East', 'West', 'North', 'East', 'West','South', 'North'
+➢ Amount: 200, 150, 300, 450, 200, 250, 300, 180, 350, 400
+  In this step, we use the Pandas library to create a DataFrame named transactions. First, we import Pandas using import pandas as pd. Then, we use the pd.DataFrame() function to create a two-dimensional tabular data structure. Inside the function, we provide four columns: TransactionID, ProductCategory, Region, and Amount. Each column contains ten values representing transaction details such as transaction numbers, product categories, geographical regions, and transaction amounts. Pandas automatically assigns default row indices starting from 0 to 9. Finally, the print() function displays the DataFrame in a table format. Thus, a Pandas DataFrame containing 10 transactions and 4 columns is successfully created.The output is,
+	Transactions 
+------------------------------------------------
+   TransactionID ProductCategory Region  Amount
+0            101     Electronics  North     200
+1            102        Clothing  South     150
+2            103     Electronics  North     300
+3            104       Furniture   East     450
+4            105        Clothing   West     200
+5            106     Electronics  North     250
+6            107       Furniture   East     300
+7            108        Clothing   West     180
+8            109       Furniture  South     350
+9            110     Electronics  North     400
+
+
+2. Data Exploration:
+● Display the transactions DataFrame and its basic information, includinghead, tail, shape, column names, and data types.
+  In this step, we use Pandas functions and attributes to display and inspect the transactions DataFrame. The head() function displays the first five rows, while tail() displays the last five rows. The shape attribute returns the number of rows and columns, which is (10, 4). The columns attribute displays the names of all four columns, and the dtypes attribute shows the data type of each column. Here, TransactionID and Amount are integer (int64) types, while ProductCategory and Region are object types. These operations help us understand the structure and basic information of the DataFrame.The output is,
+Complete DataFrame:
+   TransactionID ProductCategory Region  Amount
+0            101     Electronics  North     200
+1            102        Clothing  South     150
+2            103     Electronics  North     300
+3            104       Furniture   East     450
+4            105        Clothing   West     200
+5            106     Electronics  North     250
+6            107       Furniture   East     300
+7            108        Clothing   West     180
+8            109       Furniture  South     350
+9            110     Electronics  North     400
+
+First 5 Rows:
+   TransactionID ProductCategory Region  Amount
+0            101     Electronics  North     200
+1            102        Clothing  South     150
+2            103     Electronics  North     300
+3            104       Furniture   East     450
+4            105        Clothing   West     200
+
+Last 5 Rows:
+   TransactionID ProductCategory Region  Amount
+5            106     Electronics  North     250
+6            107       Furniture   East     300
+7            108        Clothing   West     180
+8            109       Furniture  South     350
+9            110     Electronics  North     400
+
+Shape: (10, 4)
+
+Column Names: Index(['TransactionID', 'ProductCategory', 'Region', 'Amount'], dtype='str')
+
+Data Types:
+TransactionID      int64
+ProductCategory      str
+Region               str
+Amount             int64
+dtype: object
+
+
+● Display only the 'ProductCategory' and 'Amount' columns.
+  In this step, we use Pandas column selection to display only the ProductCategory and Amount columns from the transactions DataFrame. Double square brackets are used to select multiple columns by specifying their names. The output displays each product category with its corresponding transaction amount, excluding the other columns. This helps us retrieve only the required information from the DataFrame.The output is,
+ProductCategory and Amount
+--------------------------
+  ProductCategory  Amount
+0     Electronics     200
+1        Clothing     150
+2     Electronics     300
+3       Furniture     450
+4        Clothing     200
+5     Electronics     250
+6       Furniture     300
+7        Clothing     180
+8       Furniture     350
+9     Electronics     400
+
+
+● Retrieve the last 3 columns of the DataFrame using iloc or loc.
+  In this step, we use the iloc accessor to retrieve the last three columns of the transactions DataFrame. The expression [:, -3:] selects all rows using : and the last three columns using -3:. The output displays the ProductCategory, Region, and Amount columns. Thus, iloc helps us select specific rows and columns based on their integer positions.The output is,
+Last 3 Columns
+------------------------------
+  ProductCategory Region  Amount
+0     Electronics  North     200
+1        Clothing  South     150
+2     Electronics  North     300
+3       Furniture   East     450
+4        Clothing   West     200
+5     Electronics  North     250
+6       Furniture   East     300
+7        Clothing   West     180
+8       Furniture  South     350
+9     Electronics  North     400
+
+
+● Filter rows where the 'Region' is 'North' and 'Amount' is greater than 200.
+  In this step, we use Boolean filtering to retrieve rows from the transactions DataFrame that satisfy two conditions. The first condition checks whether the Region is 'North', and the second condition checks whether the Amount is greater than 200. The & operator combines both conditions, ensuring that only rows satisfying both are selected. The output displays three transactions with amounts of 300, 250, and 400 from the North region.The output is,
+North Region with Amount Greater than 200
+
+   TransactionID ProductCategory Region  Amount
+2            103     Electronics  North     300
+5            106     Electronics  North     250
+9            110     Electronics  North     400
+
+
+● Find the value counts for the 'ProductCategory' column.
+  The value_counts() function is used to count how many times each unique product category appears in the ProductCategory column of the DataFrame. First, transactions['ProductCategory'] selects the ProductCategory column, and then .value_counts() counts the occurrences of each category. The output shows that Electronics appears 4 times, Clothing appears 3 times, and Furniture appears 3 times. The categories are displayed in descending order based on their counts, with Electronics having the highest number of transactions.The output is,
+Product Category Counts:
+ProductCategory
+Electronics    4
+Clothing       3
+Furniture      3
+Name: count, dtype: int64
+
+
+● Find the unique values in the 'Region' column.
+  The unique() function is used to find all the distinct values in a column without repeating any value. Here, transactions['Region'] selects the Region column from the DataFrame, and .unique() returns all the different regions available in the transaction records. The output shows four unique regions: North, South, East, and West. This helps us identify all the regions where transactions have taken place.The output is,
+Unique Regions
+
+<ArrowStringArray>
+['North', 'South', 'East', 'West']
+Length: 4, dtype: str
+
+
+● Group by 'Region' and find the mean amount for each region.
+  The groupby() function is used to group the transaction records based on a particular column. Here, transactions.groupby('Region') groups all transactions according to their regions, such as North, South, East, and West. The ['Amount'] selects the Amount column, and .mean() calculates the average transaction amount for each region. The output shows that the East region has the highest mean amount of 375.0, followed by North with 287.5, South with 250.0, and West with 190.0. This helps us compare the average transaction amounts across different regions.The output is,
+Mean Amount by Region
+
+Region
+East     375.0
+North    287.5
+South    250.0
+West     190.0
+Name: Amount, dtype: float64
+
+
+3. Manipulating the DataFrame:
+● Modify the 'Amount' for the transaction with TransactionID 102 to 165.
+  The loc[] function is used to access and modify specific data in a DataFrame. Here, transactions['TransactionID'] == 102 checks which row has TransactionID 102, and 'Amount' selects the Amount column in that row. The assignment operator (= 165) updates the transaction amount from 150 to 165. This modifies only the Amount value for TransactionID 102 while keeping all other transaction details unchanged.o/p : 
+TransactionID ProductCategory Region  Amount
+0            101     Electronics  North     200
+1            102        Clothing  South     165
+2            103     Electronics  North     300
+3            104       Furniture   East     450
+4            105        Clothing   West     200
+5            106     Electronics  North     250
+6            107       Furniture   East     300
+7            108        Clothing   West     180
+8            109       Furniture  South     350
+9            110     Electronics  North     400
+
+
+● Add a new column 'Discount' by calculating 10% of the 'Amount'.
+  A new column named Discount is created by multiplying each value in the Amount column by 0.10. Since 10% is equal to 0.10, this calculates a discount of 10% for every transaction. The calculated values are automatically stored in the new Discount column. For example, if the transaction amount is 200, the discount will be 20.0. This method applies the calculation to all rows without using a loop.O/p:
+TransactionID ProductCategory Region  Amount  Discount
+0            101     Electronics  North     200      20.0
+1            102        Clothing  South     165      16.5
+2            103     Electronics  North     300      30.0
+3            104       Furniture   East     450      45.0
+4            105        Clothing   West     200      20.0
+5            106     Electronics  North     250      25.0
+6            107       Furniture   East     300      30.0
+7            108        Clothing   West     180      18.0
+8            109       Furniture  South     350      35.0
+9            110     Electronics  North     400      40.0
+
+
+● Remove the row with TransactionID 109.
+  The drop() function is used to remove rows or columns from a DataFrame. First, transactions['TransactionID'] == 109 identifies the row where the TransactionID is 109. The .index attribute gets the index of that row, and drop() removes it from the DataFrame. The updated DataFrame is stored back in the transactions variable, so the row with TransactionID 109 is permanently removed from the current DataFrame. All other transaction records remain unchanged.The output is,
+  TransactionID ProductCategory Region  Amount  Discount
+0            101    Electronics  North     200      20.0
+1            102       Clothing  South     165      16.5
+2            103    Electronics  North     300      30.0
+3            104      Furniture   East     450      45.0
+4            105       Clothing   West     200      20.0
+5            106    Electronics  North     250      25.0
+6            107      Furniture   East     300      30.0
+7            108       Clothing   West     180      18.0
+9            110    Electronics  North     400      40.0
+
+
+● Delete the 'Discount' column from the DataFrame.
+The drop() function is used to remove a column or row from a DataFrame. Here, 'Discount' specifies the column we want to delete, and axis=1 indicates that we are removing a column rather than a row (axis=0 is used for rows). The updated DataFrame is stored back in the transactions variable, so the Discount column is removed while all the other columns remain unchanged.
+TransactionID ProductCategory Region  Amount
+0            101     Electronics  North     200
+1            102        Clothing  South     165
+2            103     Electronics  North     300
+3            104       Furniture   East     450
+4            105        Clothing   West     200
+5            106     Electronics  North     250
+6            107       Furniture   East     300
+7            108        Clothing   West     180
+9            110     Electronics  North     400
+
+
+  Through this assignment, I learned the basic concepts and operations of NumPy and Pandas in Python. I learned how to create and manipulate arrays, perform mathematical calculations, access and slice data, and find statistical values using NumPy. I also learned how to create and work with Pandas Series and DataFrames, inspect data, filter records, count unique values, group data, and calculate mean values. Additionally, I practiced modifying existing data, adding new columns, and deleting rows and columns. Overall, this assignment helped me understand how NumPy and Pandas make data handling, analysis, and manipulation easier and more efficient using Python.
